@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="header">
+    <h1>{{ isEdit() ? 'Editar Doctor' : 'Nuevo Doctor' }}</h1>
+    <a routerLink="/doctors" class="btn btn-secondary">Volver</a>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">Cargando...</div>
+  }
+
+  @if (error()) {
+    <div class="error">{{ error() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+    @if (!isEdit()) {
+      <div class="form-group">
+        <label for="fullName">Nombre Completo (para calcular iniciales)</label>
+        <input 
+          id="fullName" 
+          type="text" 
+          formControlName="fullName"
+          placeholder="Ej: Juan Pérez"
+        />
+        @if (form.get('fullName')?.invalid && form.get('fullName')?.touched) {
+          <span class="field-error">Nombre requerido (mínimo 3 caracteres)</span>
+        }
+      </div>
+    }
+
+    <div class="form-group">
+      <label for="registro">Registro / Identificador</label>
+      <input 
+        id="registro" 
+        type="text" 
+        formControlName="registro"
+        placeholder="Ej: doctor1"
+      />
+      @if (form.get('registro')?.invalid && form.get('registro')?.touched) {
+        <span class="field-error">Registro requerido</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="gender">Género</label>
+      <input 
+        id="gender" 
+        type="text" 
+        formControlName="gender"
+        placeholder="Ej: Masculino"
+      />
+      @if (form.get('gender')?.invalid && form.get('gender')?.touched) {
+        <span class="field-error">Género requerido</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="address">Dirección</label>
+      <input 
+        id="address" 
+        type="text" 
+        formControlName="address"
+        placeholder="Ej: Calle Falsa 123"
+      />
+      @if (form.get('address')?.invalid && form.get('address')?.touched) {
+        <span class="field-error">Dirección requerida</span>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Guardando...' : (isEdit() ? 'Actualizar' : 'Crear') }}
+      </button>
+      <a routerLink="/doctors" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>

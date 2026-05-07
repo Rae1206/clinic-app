@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="header">
+    <h1>Gestión de Pacientes</h1>
+    <a routerLink="/patients/new" class="btn btn-primary">Nuevo Paciente</a>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">Cargando pacientes...</div>
+  }
+
+  @if (error()) {
+    <div class="error">{{ error() }}</div>
+  }
+
+  @if (!loading() && patients().length === 0) {
+    <div class="empty">No hay pacientes registrados</div>
+  }
+
+  @if (patients().length > 0) {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Avatar</th>
+          <th>Nombre</th>
+          <th>Edad</th>
+          <th>Teléfono</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (patient of patients(); track patient.id) {
+          <tr>
+            <td>
+              <img [src]="patient.avatar" alt="Avatar" class="avatar-img" />
+            </td>
+            <td>{{ patient.name }}</td>
+            <td>{{ patient.age }}</td>
+            <td>{{ patient.phone }}</td>
+            <td class="actions">
+              <a [routerLink]="['/patients/edit', patient.id]" class="btn btn-edit">Editar</a>
+              <button (click)="deletePatient(patient.id)" class="btn btn-delete">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
